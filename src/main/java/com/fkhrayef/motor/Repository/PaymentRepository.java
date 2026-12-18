@@ -8,5 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface PaymentRepository extends JpaRepository<Payment,Integer> {
     Payment findPaymentById(Integer id);
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
     Payment findByMoyasarPaymentId(String moyasarPaymentId);
 }

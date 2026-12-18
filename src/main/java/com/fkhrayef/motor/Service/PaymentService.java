@@ -220,6 +220,8 @@ public class PaymentService {
             throw new ApiException("Payment not found with Moyasar ID: " + moyasarPaymentId);
         }
 
+        if (payment.getSubscription() != null
+                && ("paid".equals(payment.getStatus()) || "captured".equals(payment.getStatus()))) return;
         // Update payment status
         String newStatus = (moyasarStatus == null ? "pending" : moyasarStatus.toLowerCase());
         payment.setStatus(newStatus);
@@ -552,6 +554,7 @@ public class PaymentService {
     /**
      * Handle Moyasar webhook payload
      */
+    @org.springframework.transaction.annotation.Transactional
     public void handleWebhook(String payload) {
         try {
             // Parse the JSON payload
@@ -560,7 +563,7 @@ public class PaymentService {
 
             // Verify webhook secret token
             String secretToken = webhookData.path("secret_token").asText();
-            if (!webhookSecret.equals(secretToken)) {
+            if (webhookSecret == null || webhookSecret.isBlank() || !webhookSecret.equals(secretToken)) {
                 throw new ApiException("Invalid webhook secret token");
             }
 
@@ -573,14 +576,16 @@ public class PaymentService {
                 String paymentId = paymentData.path("id").asText();
                 String status = paymentData.path("status").asText();
 
-                log.info("[Webhook] Processing payment_paid: {} with status: {}", paymentId, status);
+                if (paymentId.isBlank() || !("paid".equals(status) || "captured".equals(status))) {
+                    throw new ApiException("Invalid payment confirmation");
+                }
                 handlePaymentCompletion(paymentId, status);
             } else {
                 log.info("[Webhook] Ignoring non-payment_paid event: {}", type);
             }
 
         } catch (Exception e) {
-            throw new ApiException("Failed to process webhook: " + e.getMessage());
+            throw new ApiException("Unable to process payment notification");
         }
     }
 

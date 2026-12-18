@@ -222,3 +222,5 @@ For `mvn clean test`, point `SPRING_DATASOURCE_URL` at a disposable MySQL databa
 ## Scheduled operations
 
 Subscription renewals run at midnight, access checks at 02:00 and daily reminders at 09:00 in Asia/Riyadh. The separate Monday reminder follows the server time zone.
+
+Run `mvn -Dtest=NotificationTest test` to verify rejection of invalid payment notifications, duplicate handling for linked subscriptions and email addressing with a mock sender. No provider credentials or delivery are needed for these tests.
