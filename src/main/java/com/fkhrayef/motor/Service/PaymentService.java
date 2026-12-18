@@ -391,8 +391,7 @@ public class PaymentService {
      * Scheduled task to handle subscription renewals
      * Runs daily at midnight to check for expired subscriptions
      */
-    // @Scheduled(cron = "0 0 0 * * *") // Daily at midnight
-    @Scheduled(cron = "0 * * * * *") // Every minute (for testing)
+    @Scheduled(cron = "0 0 0 * * *", zone = "Asia/Riyadh")
     public void handleSubscriptionRenewals() {
         try {
             log.info("[Scheduler] Starting daily subscription renewal check...");

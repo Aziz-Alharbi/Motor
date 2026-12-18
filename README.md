@@ -3,6 +3,10 @@
 **Version:** 1.0  
 **Developers:** Faisal Al Khrayef - Abdulaziz Alharbi - Mshari Alshammari
 
+## Contributions
+
+This is a team project. Abdulaziz Alharbi contributed to vehicle registration, vehicle removal, owner-specific vehicle listings and maintenance cost reporting. The endpoint table below records individual contributions.
+
 ## Tech Stack
 
 - **Backend:** Java 17, Spring Boot
@@ -195,37 +199,26 @@ The application provides **71 RESTful endpoints** across 10 controllers:
 
 ---
 
-## Security & Access Control
+## Local development
 
-- **Authentication**: Session-based user authentication
-- **Authorization**: Role-based access control (USER/ADMIN)
-- **Subscription Validation**: AI features require active Pro/Enterprise subscriptions
-- **Data Protection**: Users can only access their own cars and data
-- **Secure Payments**: Moyasar integration with webhook validation
+Use Java 17+, Maven 3.9 and a dedicated MySQL 8 database named `motor`. Set the following environment variables in the process running Maven. Keep credentials out of Git.
 
----
+| Integration | Variables |
+| --- | --- |
+| MySQL | `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, optionally `SPRING_DATASOURCE_URL` |
+| S3 | `ACCESS_KEY`, `SECRET_KEY`, `AWS_BUCKET_NAME` |
+| Mail | `MAIL_USERNAME`, `MAIL_PASSWORD` |
+| Payments | `MOYASAR_API_KEY`, `MOYASAR_WEBHOOK_SECRET` |
+| Messaging and assistant | `WHATSAPP_API_KEY`, `RAG_API_URL` |
 
-## Key Notes
+Use sandbox services and synthetic data. Override the assistant URL before sending requests. Start with `mvn spring-boot:run` and open [Swagger UI](http://localhost:8080/docs).
 
-- ✅ **Payment Integration**: Fully integrated with Moyasar for subscription management
-- ✅ **AI-Powered Features**: OpenAI and RAG APIs provide intelligent car assistance
-- ✅ **Subscription Model**: Pro and Enterprise plans with AI feature access control
-- ✅ **RESTful Design**: All endpoints follow REST conventions and are tested via Postman
-- ✅ **Document Management**: S3 integration for secure file storage
-- ✅ **Notification System**: WhatsApp and email integration for reminders
-- ✅ **Vehicle Transfer**: Complete ownership transfer with service history
+## Testing
 
----
+Run `mvn -Dtest=CarTransferRequestServiceTest,CarTransferRequestControllerTest test` for the transfer service and web layer. The controller tests exclude security auto-configuration. They do not verify authentication.
 
-## Getting Started
+For `mvn clean test`, point `SPRING_DATASOURCE_URL` at a disposable MySQL database. The repository tests use the configured database. Use dummy credentials for startup tests. Verify payments, storage and message delivery separately in a sandbox.
 
-1. **Clone the repository**
-2. **Set up MySQL database** (AWS RDS recommended)
-3. **Configure environment variables** for APIs and database
-4. **Run the Spring Boot application**
-5. **Test endpoints** using Postman collection
+## Scheduled operations
 
----
-
-_Built with ❤️ by Faisal Al Khrayef, Abdulaziz Alharbi, and Mshari Alshammari_
-
+Subscription renewals run at midnight, access checks at 02:00 and daily reminders at 09:00 in Asia/Riyadh. The separate Monday reminder follows the server time zone.

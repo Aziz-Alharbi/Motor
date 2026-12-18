@@ -592,7 +592,7 @@ public class CarService {
     }
 
     //  @Scheduled(cron = "0 0 2 * * ?", zone = "Asia/Riyadh")
-    @Scheduled(cron = "0 * * * * *") // Every minute (for testing)
+    @Scheduled(cron = "0 0 2 * * *", zone = "Asia/Riyadh")
     public void enforceAllUsersAccessPaged() {
         log.info("[Scheduler] Starting enforceAllUsersAccessPaged...");
         int page = 0;

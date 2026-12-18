@@ -234,7 +234,7 @@ public class ReminderService {
      * Scheduled task to send reminder notifications
      * Runs daily at 9:00 AM to check for upcoming reminders
      */
-    @Scheduled(cron = "0 * * * * *") // Every minute (for testing)
+    @Scheduled(cron = "0 0 9 * * *", zone = "Asia/Riyadh")
     public void sendReminderNotifications() {
         try {
             log.info("[Scheduler] Starting reminder notification check...");
